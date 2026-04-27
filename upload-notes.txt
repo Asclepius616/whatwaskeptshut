@@ -1,0 +1,3 @@
+This package is arranged so Netlify's alphabetical Deploy File Browser should show index.html first.
+chapter-1.html was renamed to read-chapter-one.html, and internal links were updated.
+Upload the folder that directly contains index.html.

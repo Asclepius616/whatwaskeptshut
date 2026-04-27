@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Promo Desk | What Was Kept Shut</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <span>Promo Desk</span>
+        <small>What Was Kept Shut</small>
+      </a>
+      <nav class="nav-links" aria-label="Promo navigation">
+        <a href="index.html">Public Site</a>
+        <a href="read-chapter-one.html">Chapter One</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="private-app">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Author workspace</div>
+        <h1>Chapter Promo Desk</h1>
+        <p class="subtitle">Create polished launch copy for each new installment, then copy it into the platform where you want to post.</p>
+      </div>
+
+      <div class="tool-panel">
+        <div class="card controls">
+          <div class="field">
+            <label for="bookTitle">Book title</label>
+            <input id="bookTitle" value="What Was Kept Shut" />
+          </div>
+          <div class="field">
+            <label for="authorName">Author name</label>
+            <input id="authorName" value="Ryan Villarosa" />
+          </div>
+          <div class="field">
+            <label for="chapterUrl">Chapter URL</label>
+            <input id="chapterUrl" placeholder="Paste the live chapter link here" />
+          </div>
+          <div class="field">
+            <label for="chapterTitle">Chapter title</label>
+            <input id="chapterTitle" value="Chapter One: The House Remembers" />
+          </div>
+          <div class="field">
+            <label for="chapterHook">No-spoiler hook</label>
+            <textarea id="chapterHook">Jacob Keenan brings his wife and daughter to his dead father’s house. Before nightfall, something inside the wall answers his child.</textarea>
+          </div>
+          <div class="field">
+            <label for="platform">Format</label>
+            <select id="platform">
+              <option value="short">Short social post</option>
+              <option value="community">Community post</option>
+              <option value="video">Short video script</option>
+              <option value="newsletter">Chapter-list email</option>
+              <option value="outreach">Reviewer or blogger note</option>
+            </select>
+          </div>
+          <div class="cta-row">
+            <button class="button" type="button" onclick="generateCopy()">Generate</button>
+            <button class="button secondary" type="button" onclick="copyOutput()">Copy</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="output" id="promoOutput">Your generated copy will appear here.</div>
+          <div class="card" style="margin-top: 18px;">
+            <span class="tag">Positioning spine</span>
+            <h3>Keep the identity specific.</h3>
+            <p>A dead father’s house. A daughter who hears scratching in the wall. Three knocks answered from the other side. Every other Friday, another door opens.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function cleanUrl(url, source) {
+      if (!url.trim()) return "[chapter link]";
+      try {
+        const parsed = new URL(url.trim());
+        parsed.searchParams.set("utm_source", source);
+        parsed.searchParams.set("utm_medium", "organic");
+        parsed.searchParams.set("utm_campaign", "serial_chapter_release");
+        return parsed.toString();
+      } catch {
+        return url.trim();
+      }
+    }
+
+    function generateCopy() {
+      const book = document.getElementById("bookTitle").value.trim() || "What Was Kept Shut";
+      const author = document.getElementById("authorName").value.trim() || "Ryan Villarosa";
+      const chapterUrl = document.getElementById("chapterUrl").value;
+      const chapter = document.getElementById("chapterTitle").value.trim() || "New Chapter";
+      const hook = document.getElementById("chapterHook").value.trim() || "A new chapter is live.";
+      const platform = document.getElementById("platform").value;
+      const link = cleanUrl(chapterUrl, platform);
+      const output = document.getElementById("promoOutput");
+
+      const copy = {
+        short: `${chapter} is live.\n\n${hook}\n\n${book} is a free horror serial by ${author}. New chapters every other Friday.\n\nEnter the house: ${link}\n\n#HorrorFiction #HorrorBooks #IndieHorror #SerializedFiction`,
+        community: `Title: I’m releasing a free horror serial every other Friday — ${chapter} is live\n\nHi everyone — I’m ${author}, and I’m releasing ${book} as a free serial with new chapters every other Friday.\n\nNo-spoiler hook: ${hook}\n\nIt’s built for readers who like haunted inheritance, family secrets, intimate dread, and supernatural horror where the danger feels personal.\n\nStart here: ${link}`,
+        video: `SHORT VIDEO SCRIPT\n\n[Shot 1: dark doorway / title card]\nText: A horror novel, released one chapter at a time.\n\nVoiceover: “${book} is a free horror serial by ${author}.”\n\n[Shot 2: close-up of a wall / hand near plaster]\nText: ${chapter}\n\nVoiceover: “${hook}”\n\n[Shot 3: black screen, three knocks]\nText: Every other Friday, another door opens.\n\nCaption: Read ${chapter}: ${link}`,
+        newsletter: `Subject: ${chapter} is live\n\nThe newest installment of ${book} is now available.\n\n${hook}\n\nRead it here: ${link}\n\nNew chapters release every other Friday.\n\n— ${author}`,
+        outreach: `Subject: Free horror serial — ${book}\n\nHi [Name],\n\nI’m ${author}, an independent horror writer releasing ${book} as a free chapter-by-chapter serial every other Friday.\n\nNo-spoiler hook: ${hook}\n\nThe serial is built for readers who like haunted inheritance, family secrets, intimate dread, and supernatural horror with emotional stakes. The current chapter is here: ${link}\n\nIf it fits your coverage or reading interests, I’d be grateful if you considered taking a look.\n\nBest,\n${author}`
+      };
+
+      output.textContent = copy[platform];
+    }
+
+    async function copyOutput() {
+      const text = document.getElementById("promoOutput").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        alert("Copied.");
+      } catch {
+        alert("Copy failed. Select the text manually and copy it.");
+      }
+    }
+  </script>
+</body>
+</html>

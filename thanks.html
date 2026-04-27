@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="You have joined the chapter list for What Was Kept Shut by Ryan Villarosa." />
+  <title>Joined | What Was Kept Shut</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">
+        <span>What Was Kept Shut</span>
+        <small>Ryan Villarosa</small>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="read-chapter-one.html">Chapter One</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="wrap">
+      <div class="card">
+        <div class="eyebrow">You’re on the list</div>
+        <h1>Another door will open soon.</h1>
+        <p class="subtitle">Thank you for joining the chapter list for <em>What Was Kept Shut</em>. New chapters release every other Friday.</p>
+        <div class="cta-row">
+          <a class="button" href="read-chapter-one.html">Read Chapter One</a>
+          <a class="button secondary" href="index.html">Return Home</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <span>© <span id="year"></span> Ryan Villarosa. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
